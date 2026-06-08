@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<title>Veterinaria Tutis Y Patitas - Inicio</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif;
+  margin: 0;
+  background-color: #f4f7f5;
+}
+
+header {
+  background-color: #235854;
+  padding: 30px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+}
+
+header img {
+  height: 110px;
+  width: auto;
+}
+
+header h2 {
+  margin: 0;
+  font-size: 35px;
+}
+
+nav {
+  float: left;
+  width: 30%;
+  height: 550px;
+  background: #93b192;
+  padding: 20px;
+}
+
+nav ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+nav ul li {
+  margin-bottom: 10px;
+}
+
+nav ul li a {
+  color: #235854;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav ul li a:hover {
+  text-decoration: underline;
+}
+
+article {
+  float: left;
+  padding: 40px;
+  width: 70%;
+  background-color: #f9f8f3;
+  height: 550px;
+  overflow-y: auto;
+}
+
+article h1 {
+  color: #235854;
+  font-size: 2.2rem;
+  margin-top: 0;
+}
+
+article p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333;
+}
+
+section::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+footer {
+  background-color: #235854;
+  padding: 10px;
+  text-align: center;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  nav, article {
+    width: 100%;
+    height: auto;
+  }
+  header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo Tutis y Patitas">
+  <h2>Veterinaria Tutis Y Patitas</h2>
+</header>
+
+<section>
+  <nav>
+    <ul>
+      <li><a href="/">Inicio</a></li>
+      <li><a href="/clientes">Clientes</a></li>
+      <li><a href="/mascotas">Mascotas</a></li>
+      <li><a href="/historialclinico">Historial Clínico</a></li>
+      <li><a href="/empleados">Empleados</a></li>
+      <li><a href="/inventario">Inventario</a></li>
+      <li><a href="/facturacion">Facturación</a></li>
+    </ul>
+  </nav>
+  
+  <article>
+    <h1>Veterinaria Tutis Y Patitas</h1>
+    <p>Es la veterinaria más perrona del mundo mundial, especializados en el cuidado de mascotas, dando el mejor servicio.</p>
+    <p>Ubicados en Ciudad Juárez, Chihuahua, a un lado de la casa de Juan Gabriel. Abiertos 24/7 listos para atenderte.</p>
+  </article>
+</section>
+
+<footer>
+  <p>Sandoval Lugo Javier</p>
+  <p>24308051280661</p>
+  <p>4ºI</p>
+  <p>Programacion</p>
+</footer>
+
+</body>
+</html>

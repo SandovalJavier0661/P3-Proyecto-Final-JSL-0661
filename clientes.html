@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<title>Veterinaria Tutis Y Patitas - Clientes</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif;
+  margin: 0;
+  background-color: #f4f7f5;
+}
+header {
+  background-color: #235854;
+  padding: 30px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+}
+header img {
+  height: 110px;
+  width: auto;
+}
+header h2 {
+  margin: 0;
+  font-size: 35px;
+}
+nav {
+  float: left;
+  width: 30%;
+  height: 550px;
+  background: #93b192;
+  padding: 20px;
+}
+nav ul {
+  list-style-type: none;
+  padding: 0;
+}
+nav ul li {
+  margin-bottom: 10px;
+}
+nav ul li a {
+  color: #235854;
+  text-decoration: none;
+  font-weight: bold;
+}
+nav ul li a:hover {
+  text-decoration: underline;
+}
+article {
+  float: left;
+  padding: 20px;
+  width: 70%;
+  background-color: #f9f8f3;
+  height: 550px;
+  overflow-y: auto;
+}
+.tabla-clientes {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background-color: white;
+}
+.tabla-clientes th, .tabla-clientes td {
+  border: 2px solid #235854;
+  padding: 10px;
+  text-align: center;
+}
+.tabla-clientes th {
+  background-color: #93b192;
+  color: #235854;
+}
+.tabla-clientes tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+.btn-registro-link {
+  display: inline-block;
+  margin-top: 15px;
+  color: #235854;
+  font-weight: bold;
+  text-decoration: none;
+}
+.btn-registro-link:hover {
+  text-decoration: underline;
+}
+.link-editar {
+  color: #235854;
+  font-weight: bold;
+  text-decoration: none;
+  margin-right: 12px;
+}
+.link-eliminar {
+  color: #c0392b;
+  font-weight: bold;
+  text-decoration: none;
+}
+.link-editar:hover, .link-eliminar:hover {
+  text-decoration: underline;
+}
+section::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+footer {
+  background-color: #235854;
+  padding: 10px;
+  text-align: center;
+  color: white;
+}
+@media (max-width: 600px) {
+  nav, article {
+    width: 100%;
+    height: auto;
+  }
+  header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+  .tabla-clientes {
+    display: block;
+    overflow-x: auto;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo Tutis y Patitas">
+  <h2>Veterinaria Tutis Y Patitas</h2>
+</header>
+
+<section>
+  <nav>
+    <ul>
+      <li><a href="/">Inicio</a></li>
+      <li><a href="/clientes">Clientes</a></li>
+      <li><a href="/mascotas">Mascotas</a></li>
+      <li><a href="/historial">Historial Clínico</a></li>
+      <li><a href="/empleados">Empleados</a></li>
+      <li><a href="/inventario">Inventario</a></li>
+      <li><a href="/facturacion">Facturación</a></li>
+    </ul>
+  </nav>
+  
+  <article>
+    <h1>Documentos de Clientes</h1>
+    
+    <table class="tabla-clientes">
+      <thead>
+        <tr>
+          <th>IDDueno</th>
+          <th>Nombre</th>
+          <th>IDMascota</th>
+          <th>NombreMascota</th>
+          <th>Direccion</th>
+          <th>Telefono</th>
+          <th>TelefonoEmergencia</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for cliente in clientes %}
+        <tr>
+          <td>{{ cliente.id_dueno }}</td>
+          <td>{{ cliente.nombre_dueno }}</td>
+          <td>{{ cliente.id_mascota }}</td>
+          <td>{{ cliente.nombre_mascota }}</td>
+          <td>{{ cliente.direccion }}</td>
+          <td>{{ cliente.telefono }}</td>
+          <td>{{ cliente.telefono_emergencia }}</td>
+          <td>
+             <a href="/clientes?edit_id={{ cliente._id }}" class="link-editar">✏️ Editar</a>
+             <a href="/clientes/eliminar/{{ cliente._id }}" onclick="return confirm('¿Deseas remover a este cliente del sistema?')" class="link-eliminar">❌ Borrar</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="8" style="color: #888; font-style: italic;">No hay clientes en la base de datos de MongoDB Atlas.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <a href="/clientes" class="btn-registro-link">➕ Registrar un Nuevo Cliente</a>
+  </article>
+</section>
+
+<footer>
+  <p>Sandoval Lugo Javier</p>
+  <p>24308051280661</p>
+  <p>4ºI</p>
+  <p>Programacion</p>
+</footer>
+
+</body>
+</html>

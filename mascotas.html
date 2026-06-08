@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<title>Veterinaria Tutis Y Patitas - Mascotas</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif;
+  margin: 0;
+  background-color: #f4f7f5;
+}
+
+header {
+  background-color: #235854;
+  padding: 30px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+}
+
+header img {
+  height: 110px;
+  width: auto;
+}
+
+header h2 {
+  margin: 0;
+  font-size: 35px;
+}
+
+nav {
+  float: left;
+  width: 25%;
+  height: 550px;
+  background: #93b192;
+  padding: 20px;
+}
+
+nav ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+nav ul li {
+  margin-bottom: 10px;
+}
+
+nav ul li a {
+  color: #235854;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav ul li a:hover {
+  text-decoration: underline;
+}
+
+article {
+  float: left;
+  padding: 20px;
+  width: 75%;
+  background-color: #f9f8f3;
+  height: 550px;
+  overflow-y: auto;
+}
+
+.tabla-mascotas {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background-color: white;
+  min-width: 900px;
+}
+
+.tabla-mascotas th, .tabla-mascotas td {
+  border: 2px solid #235854;
+  padding: 10px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.tabla-mascotas th {
+  background-color: #93b192;
+  color: #235854;
+}
+
+.tabla-mascotas tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+.btn-registro-link {
+  display: inline-block;
+  margin-top: 15px;
+  color: #235854;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.btn-registro-link:hover {
+  text-decoration: underline;
+}
+
+.link-editar {
+  color: #235854;
+  font-weight: bold;
+  text-decoration: none;
+  margin-right: 8px;
+}
+
+.link-eliminar {
+  color: #c0392b;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.link-editar:hover, .link-eliminar:hover {
+  text-decoration: underline;
+}
+
+section::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+footer {
+  background-color: #235854;
+  padding: 10px;
+  text-align: center;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  nav, article {
+    width: 100%;
+    height: auto;
+  }
+  header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+  .tabla-mascotas {
+    display: block;
+    overflow-x: auto;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo Tutis y Patitas">
+  <h2>Veterinaria Tutis Y Patitas</h2>
+</header>
+
+<section>
+  <nav>
+    <ul>
+      <li><a href="/">Inicio</a></li>
+      <li><a href="/clientes">Clientes</a></li>
+      <li><a href="/mascotas">Mascotas</a></li>
+      <li><a href="/historialclinico">Historial Clínico</a></li>
+      <li><a href="/empleados">Empleados</a></li>
+      <li><a href="/inventario">Inventario</a></li>
+      <li><a href="/facturacion">Facturación</a></li>
+    </ul>
+  </nav>
+  
+  <article>
+    <h1>Documentos de Mascotas</h1>
+    
+    <table class="tabla-mascotas">
+      <thead>
+        <tr>
+          <th>IDMascota</th>
+          <th>Nombre</th>
+          <th>Especie</th>
+          <th>Raza</th>
+          <th>Edad</th>
+          <th>Peso (Kg)</th>
+          <th>Microchip</th>
+          <th>Vacunas</th>
+          <th>IDDueno</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for mascota in mascotas %}
+        <tr>
+          <td>{{ mascota.id_mascota }}</td>
+          <td>{{ mascota.nombre_mascota }}</td>
+          <td>{{ mascota.especie }}</td>
+          <td>{{ mascota.raza }}</td>
+          <td>{{ mascota.edad_mascota }}</td>
+          <td>{{ mascota.peso }}</td>
+          <td>{{ mascota.microchip }}</td>
+          <td>{{ mascota.vacunas }}</td>
+          <td>{{ mascota.id_dueno }}</td>
+          <td>
+            <a href="/mascotas?edit_id={{ mascota._id }}" class="link-editar">✏️ Editar</a>
+            <a href="/mascotas/eliminar/{{ mascota._id }}" onclick="return confirm('¿Seguro que deseas eliminar este paciente?')" class="link-eliminar">❌ Eliminar</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="10" style="color: #888; font-style: italic;">No hay mascotas en la base de datos de MongoDB Atlas.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <a href="/mascotas" class="btn-registro-link">➕ Registrar una Nueva Mascota</a>
+  </article>
+</section>
+
+<footer>
+  <p>Sandoval Lugo Javier</p>
+  <p>24308051280661</p>
+  <p>4ºI</p>
+  <p>Programacion</p>
+</footer>
+
+</body>
+</html>
